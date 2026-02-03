@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>卓球大会 進行状況</title>
+</head>
+<body>
+<h1>卓球大会 進行状況</h1>
+<div id="tables"></div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm"
+
+const supabaseUrl = "https://rqzytoqkfehhwufwivep.supabase.co"
+const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxenl0b3FrZmVoaHd1ZndpdmVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwMjc4MDAsImV4cCI6MjA4NTYwMzgwMH0.6nAF2-ObEhQ9OXo8nOEeVrOC6-ewxcH5lMhfzkUiN7c"
+const supabase = createClient(supabaseUrl, supabaseKey)
+
+async function loadTables() {
+  const { data } = await supabase.from("tables").select("*").order("table_no")
+  let html = ""
+  data.forEach(t => {
+    html += `
+      <div>
+        <h3>${t.table_no}番台</h3>
+        状況: ${t.status}<br>
+        ${t.player_a} vs ${t.player_b}
+      </div><hr>
+    `
+  })
+  document.getElementById("tables").innerHTML = html
+}
+
+loadTables()
+setInterval(loadTables, 2000)
+</script>
+</body>
+</html>
+
